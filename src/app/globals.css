@@ -1,26 +1,69 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
+@layer base {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --brand-primary: #ffffff;
+    --brand-secondary: #f8fafc;
+    --brand-accent-blue: #2563EB;
+    --brand-accent-cyan: #06B6D4;
+    --brand-success: #10B981;
+    --brand-text: #0f172a;
+    --brand-muted: #64748b;
+    --brand-bg: #f1f5f9;
+  }
+  .dark {
+    --brand-primary: #0B1220;
+    --brand-secondary: #111827;
+    --brand-accent-blue: #2563EB;
+    --brand-accent-cyan: #06B6D4;
+    --brand-success: #10B981;
+    --brand-text: #E5E7EB;
+    --brand-muted: #94A3B8;
+    --brand-bg: #030712;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@theme {
+  --color-brand-primary: var(--brand-primary);
+  --color-brand-secondary: var(--brand-secondary);
+  --color-brand-accent-blue: var(--brand-accent-blue);
+  --color-brand-accent-cyan: var(--brand-accent-cyan);
+  --color-brand-success: var(--brand-success);
+  --color-brand-text: var(--brand-text);
+  --color-brand-muted: var(--brand-muted);
+  --color-brand-bg: var(--brand-bg);
+
+  --color-background: var(--color-brand-bg);
+  --color-foreground: var(--color-brand-text);
+  
+  --font-sans: var(--font-inter);
+  --font-heading: var(--font-inter-tight);
+  --font-mono: var(--font-jetbrains-mono);
+}
+
+@layer base {
+  body {
+    @apply bg-background text-foreground antialiased selection:bg-brand-accent-blue/30 selection:text-brand-text;
+  }
+}
+
+@utility glass {
+  @apply bg-brand-secondary/30 backdrop-blur-md border border-brand-text/10;
+}
+
+@utility glass-hover {
+  @apply hover:bg-brand-secondary/50 hover:border-brand-accent-blue/30 transition-all duration-300;
+}
+
+@utility text-gradient {
+  @apply bg-clip-text text-transparent bg-gradient-to-r from-brand-accent-blue to-brand-accent-cyan;
+}
+
+@theme {
+  --animate-marquee: marquee 30s linear infinite;
+}
+
+@keyframes marquee {
+  0% { transform: translateX(0%); }
+  100% { transform: translateX(-50%); }
 }
