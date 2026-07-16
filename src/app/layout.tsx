@@ -19,8 +19,50 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Ravion IT Consulting | Transforming Enterprise Through Intelligent Technology",
-  description: "We help organizations modernize infrastructure, strengthen security, and unlock operational efficiency with next-generation digital solutions.",
+  title: {
+    default: "Ravion IT Solutions | Enterprise Cloud, Security & AI",
+    template: "%s | Ravion IT Solutions",
+  },
+  description: "Ravion IT Solutions is a premier technology partner helping organizations modernize infrastructure, strengthen cybersecurity, and unlock operational efficiency with Data, AI, and Managed IT Services.",
+  keywords: [
+    "IT Consulting", 
+    "Cloud Transformation", 
+    "Cybersecurity", 
+    "Data & AI", 
+    "Managed IT Services", 
+    "Modern Workplace", 
+    "Ravion IT Solutions"
+  ],
+  authors: [{ name: "Ravion IT Solutions" }],
+  creator: "Ravion IT Solutions",
+  publisher: "Ravion IT Solutions",
+  icons: {
+    icon: "/logo.png",
+    shortcut: "/logo.png",
+    apple: "/logo.png",
+  },
+  openGraph: {
+    title: "Ravion IT Solutions | Enterprise Cloud, Security & AI",
+    description: "Transforming businesses through intelligent technology solutions. We help organizations modernize infrastructure, strengthen security, and unlock operational efficiency.",
+    url: "https://ravioncloud.com",
+    siteName: "Ravion IT Solutions",
+    images: [
+      {
+        url: "/logo.png",
+        width: 512,
+        height: 512,
+        alt: "Ravion IT Solutions Logo",
+      },
+    ],
+    locale: "en_IN",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Ravion IT Solutions | Enterprise Cloud, Security & AI",
+    description: "Transforming businesses through intelligent technology solutions.",
+    images: ["/logo.png"],
+  },
 };
 
 export default function RootLayout({

@@ -4,7 +4,7 @@ import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { Button } from "@/components/ui/Button";
 import { motion } from "framer-motion";
-import { Mail, Phone, MapPin, ArrowRight, Clock } from "lucide-react";
+import { Mail, Phone, MapPin, ArrowRight, Clock, MessageCircle } from "lucide-react";
 
 export default function ContactPage() {
   return (
@@ -137,43 +137,77 @@ export default function ContactPage() {
               className="lg:col-span-2 flex flex-col gap-6"
             >
               {/* Info Cards */}
-              {[
-                {
-                  icon: <Mail className="w-5 h-5 text-brand-accent-cyan" />,
-                  label: "Email Us",
-                  value: "hello@ravion.in",
-                  sub: "We respond within 24 hours",
-                },
-                {
-                  icon: <Phone className="w-5 h-5 text-brand-success" />,
-                  label: "Call Us",
-                  value: "+91 98765 43210",
-                  sub: "Mon–Fri, 9am–6pm IST",
-                },
-                {
-                  icon: <MapPin className="w-5 h-5 text-brand-accent-blue" />,
-                  label: "Headquarters",
-                  value: "Chennai, Tamil Nadu",
-                  sub: "India",
-                },
-                {
-                  icon: <Clock className="w-5 h-5 text-purple-400" />,
-                  label: "Response Time",
-                  value: "< 4 Hours",
-                  sub: "For enterprise inquiries",
-                },
-              ].map((item, i) => (
-                <div key={i} className="glass rounded-2xl p-6 flex items-start gap-5 border-brand-text/5 hover:-translate-y-0.5 transition-transform duration-300">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-4">
+                {[
+                  {
+                    icon: <Mail className="w-5 h-5 text-brand-accent-cyan" />,
+                    label: "Sales",
+                    value: "sales@ravioncloud.com",
+                    sub: "For business inquiries",
+                    href: "mailto:sales@ravioncloud.com",
+                  },
+                  {
+                    icon: <Mail className="w-5 h-5 text-brand-accent-cyan" />,
+                    label: "Support",
+                    value: "support@ravioncloud.com",
+                    sub: "For technical assistance",
+                    href: "mailto:support@ravioncloud.com",
+                  },
+                  {
+                    icon: <Phone className="w-5 h-5 text-brand-success" />,
+                    label: "Call Us",
+                    value: "+91 9884983051",
+                    sub: "Mon–Fri, 9am–6pm IST",
+                    href: "tel:+919884983051",
+                  },
+                  {
+                    icon: <MessageCircle className="w-5 h-5 text-brand-success" />,
+                    label: "WhatsApp Support",
+                    value: "+91 9884983051",
+                    sub: "Chat immediately",
+                    href: "https://wa.me/919884983051",
+                  }
+                ].map((item, i) => (
+                  <a 
+                    key={i} 
+                    href={item.href}
+                    target={item.href.startsWith("http") ? "_blank" : undefined}
+                    rel={item.href.startsWith("http") ? "noopener noreferrer" : undefined}
+                    className="glass rounded-2xl p-5 flex items-start gap-4 border-brand-text/5 hover:-translate-y-0.5 hover:bg-brand-text/5 transition-all duration-300 block"
+                  >
+                    <div className="w-10 h-10 rounded-xl bg-brand-text/5 flex items-center justify-center flex-shrink-0 border border-brand-text/5">
+                      {item.icon}
+                    </div>
+                    <div>
+                      <p className="text-xs text-brand-muted uppercase tracking-wider mb-1">{item.label}</p>
+                      <p className="text-brand-text font-semibold">{item.value}</p>
+                      <p className="text-brand-muted text-sm">{item.sub}</p>
+                    </div>
+                  </a>
+                ))}
+              </div>
+
+              {/* Address Card */}
+              <div className="glass rounded-2xl p-6 flex flex-col gap-4 border-brand-text/5 mt-2 hover:-translate-y-0.5 transition-transform duration-300">
+                <div className="flex items-center gap-4">
                   <div className="w-10 h-10 rounded-xl bg-brand-text/5 flex items-center justify-center flex-shrink-0 border border-brand-text/5">
-                    {item.icon}
+                    <MapPin className="w-5 h-5 text-brand-accent-blue" />
                   </div>
-                  <div>
-                    <p className="text-xs text-brand-muted uppercase tracking-wider mb-1">{item.label}</p>
-                    <p className="text-brand-text font-semibold">{item.value}</p>
-                    <p className="text-brand-muted text-sm">{item.sub}</p>
-                  </div>
+                  <h3 className="text-lg font-semibold text-brand-text">Headquarters</h3>
                 </div>
-              ))}
+                <div className="text-sm text-brand-muted space-y-1.5 ml-[56px]">
+                  <p className="font-bold text-brand-text">RAVION IT SOLUTIONS PRIVATE LIMITED</p>
+                  <p>Campus 1A, NO.143, RMZ Millenia Business Park</p>
+                  <p>Dr. M.G.R. Road, (North Veeranam Salai)</p>
+                  <p>Perungudi, Sholinganallur</p>
+                  <p>Chennai, Tamil Nadu - 600096, India</p>
+                </div>
+                <div className="pt-4 border-t border-brand-text/10 mt-2 ml-[56px]">
+                  <p className="text-sm font-medium text-brand-text">
+                    GST Number: <span className="text-brand-muted">33AAQCR0163E1ZK</span>
+                  </p>
+                </div>
+              </div>
 
               {/* Assurance box */}
               <div className="glass rounded-2xl p-6 border border-brand-accent-blue/20 bg-brand-accent-blue/5 mt-2">

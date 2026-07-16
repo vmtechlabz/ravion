@@ -43,10 +43,6 @@ const navItems = [
       { name: "Case Studies", href: "/insights/case-studies" },
       { name: "Events", href: "/insights/events" },
     ]
-  },
-  {
-    name: "Careers",
-    href: "/careers"
   }
 ];
 
