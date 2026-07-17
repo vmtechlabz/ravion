@@ -80,7 +80,7 @@ export function Footer() {
           <div className="flex flex-col md:flex-row items-center gap-2 md:gap-4 text-center md:text-left">
             <p>© {currentYear} Ravion IT Consulting Pvt Ltd. All rights reserved.</p>
             <span className="hidden md:inline opacity-50">|</span>
-            <p>Developed by <span className="font-bold text-brand-accent-cyan hover:text-brand-accent-blue transition-colors">VM TechLabs</span></p>
+            <p>Developed by <a href="https://www.vmtechlabs.com/" target="_blank" rel="noopener noreferrer" className="font-bold text-brand-accent-cyan hover:text-brand-accent-blue transition-colors">VM TechLabs</a></p>
           </div>
           <div className="flex items-center gap-6">
             <Link href="#" className="hover:text-brand-text transition-colors">Privacy Policy</Link>
