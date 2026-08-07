@@ -1,8 +1,18 @@
+"use client";
+
+import { useState, useEffect } from "react";
+import { useTheme } from "next-themes";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 
 export function Footer() {
   const currentYear = new Date().getFullYear();
+  const [mounted, setMounted] = useState(false);
+  const { resolvedTheme } = useTheme();
+
+  useEffect(() => { setMounted(true); }, []);
+
+  const logoSrc = mounted && resolvedTheme === "dark" ? "/logo.png" : "/logo-light.png";
 
   return (
     <footer className="bg-brand-primary border-t border-brand-text/10 pt-20 pb-10">
@@ -11,9 +21,9 @@ export function Footer() {
           <div className="lg:col-span-2">
             <Link href="/" className="flex items-center mb-6 group">
               <img 
-                src="/logo.png" 
+                src={logoSrc}
                 alt="Ravion Logo" 
-                className="w-12 h-12 object-contain dark:filter-none filter-[invert(0.85)_hue-rotate(180deg)] transition-all duration-300 group-hover:scale-105" 
+                className="w-12 h-12 object-contain transition-all duration-300 group-hover:scale-105" 
               />
             </Link>
             <p className="text-brand-muted max-w-sm mb-8">

@@ -156,16 +156,16 @@ export default function ContactPage() {
                   {
                     icon: <Phone className="w-5 h-5 text-brand-success" />,
                     label: "Call Us",
-                    value: "+91 9884983051",
+                    value: "+91 9345197622",
                     sub: "Mon–Fri, 9am–6pm IST",
-                    href: "tel:+919884983051",
+                    href: "tel:+919345197622",
                   },
                   {
                     icon: <MessageCircle className="w-5 h-5 text-brand-success" />,
                     label: "WhatsApp Support",
-                    value: "+91 9884983051",
+                    value: "+91 9345197622",
                     sub: "Chat immediately",
-                    href: "https://wa.me/919884983051",
+                    href: "https://wa.me/919345197622",
                   }
                 ].map((item, i) => (
                   <a 

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import { useTheme } from "next-themes";
 import Link from "next/link";
 import { Menu, X, ChevronDown } from "lucide-react";
 import { Button } from "@/components/ui/Button";
@@ -50,6 +51,7 @@ export function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [mounted, setMounted] = useState(false);
+  const { resolvedTheme } = useTheme();
 
   useEffect(() => {
     setMounted(true);
@@ -59,6 +61,8 @@ export function Navbar() {
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
+
+  const logoSrc = mounted && resolvedTheme === "dark" ? "/logo.png" : "/logo-light.png";
 
   return (
     <header
@@ -72,11 +76,12 @@ export function Navbar() {
         {/* Brand Logo */}
         <Link href="/" className="flex items-center group">
           <img 
-            src="/logo.png" 
+            src={logoSrc}
             alt="Ravion Logo" 
-            className="w-24 h-24 object-contain dark:filter-none filter-[invert(0.85)_hue-rotate(180deg)] transition-all duration-300 group-hover:scale-105" 
+            className="w-24 h-24 object-contain transition-all duration-300 group-hover:scale-105" 
           />
         </Link>
+
 
         {/* Desktop Nav */}
         <nav className="hidden lg:flex items-center gap-8">

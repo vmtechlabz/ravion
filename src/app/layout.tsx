@@ -37,9 +37,11 @@ export const metadata: Metadata = {
   creator: "Ravion IT Solutions",
   publisher: "Ravion IT Solutions",
   icons: {
-    icon: "/logo.png",
-    shortcut: "/logo.png",
-    apple: "/logo.png",
+    icon: [
+      { url: "/favicon-ravion.png", sizes: "512x512", type: "image/png" },
+    ],
+    shortcut: "/favicon-ravion.png",
+    apple: "/favicon-ravion.png",
   },
   openGraph: {
     title: "Ravion IT Solutions | Enterprise Cloud, Security & AI",
@@ -76,6 +78,11 @@ export default function RootLayout({
       suppressHydrationWarning
       className={`${inter.variable} ${interTight.variable} ${jetbrainsMono.variable} h-full antialiased`}
     >
+      <head>
+        <link rel="icon" href="/favicon-ravion.png?v=2" type="image/png" sizes="512x512" />
+        <link rel="shortcut icon" href="/favicon-ravion.png?v=2" type="image/png" />
+        <link rel="apple-touch-icon" href="/favicon-ravion.png?v=2" />
+      </head>
       <body className="min-h-full flex flex-col font-sans">
         <ThemeProvider attribute="class" defaultTheme="dark" enableSystem disableTransitionOnChange>
           {children}
